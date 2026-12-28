@@ -67,8 +67,8 @@ export default function Header({ pathname }) {
           ))}
         </nav>
         <a className="button header-cta" href={join[0].href} target="_blank" rel="noopener noreferrer">Become a member</a>
-        <button type="button" className="menu-button" aria-expanded={drawer} aria-controls="drawer" onClick={() => setDrawer(!drawer)}>
-          {drawer ? 'Close' : 'Menu'}
+        <button type="button" className="menu-button" aria-expanded={drawer} aria-controls="drawer" aria-label={drawer ? 'Close menu' : 'Open menu'} onClick={() => setDrawer(!drawer)}>
+          <span /><span /><span />
         </button>
       </div>
       {drawer && (
