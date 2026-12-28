@@ -48,8 +48,8 @@ const Site = () => {
   return (
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); main.current.focus() }}>Skip to content</a>
-      <Header key={shown.pathname} pathname={shown.pathname} />
-      <div className={leaving ? 'page is-leaving' : 'page'} key={shown.pathname}>
+      <Header key={`header-${shown.pathname}`} pathname={shown.pathname} />
+      <div className={leaving ? 'page is-leaving' : 'page'} key={`page-${shown.pathname}`}>
         <main id="main" ref={main} tabIndex={-1}>
           <Routes location={shown}>
             <Route path="/" element={<Home />} />
