@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import useTitle from '../Components/useTitle'
 import Carousel from '../Components/Carousel'
+import HeroVideo from '../Components/HeroVideo'
 import ContactForm from '../Components/ContactForm'
 import { about, activities, explore } from '../content'
 import { photo } from '../media'
@@ -14,7 +15,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <img src={photo('oath-07')} alt="" data-parallax="0.28" />
+        <HeroVideo />
         <div className="wrap">
           <h1>Diplomacy Community</h1>
           <p>Diplomacy in Dynamics, Dialogue for Development</p>
