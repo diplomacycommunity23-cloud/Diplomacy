@@ -93,7 +93,6 @@ a:hover .zoom img, .gallery button:hover img { scale: 1.05; }
 /* The night sky in the video is black; "lighten" turns it into the brand navy, so the video melts into the page. */
 .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--navy); mix-blend-mode: lighten; pointer-events: none; }
 .hero::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgb(10 15 45 / 0.35), transparent 25%, transparent 45%, rgb(10 15 45 / 0.72) 80%, rgb(10 15 45)); pointer-events: none; }
-.hero-toggle { position: absolute; z-index: 3; right: max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter))); bottom: 20px; min-height: 44px; font-size: 14px; color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
 .hero .wrap { position: relative; z-index: 2; padding-bottom: clamp(40px, 5vw, 72px); }
 .hero h1 { color: inherit; font-size: clamp(44px, 7vw, 100px); line-height: 1.02; letter-spacing: -0.045em; }
 .hero p { margin-top: 10px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; }

@@ -4,6 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Diplomacy Community</title>
+    <script>
+      // If the site script arrives broken (for example during an update), fetch
+      // it again past the browser cache and reload, at most twice.
+      addEventListener('error', function (event) {
+        var el = event.target
+        if (!el || el.tagName !== 'SCRIPT' || el.src.indexOf(location.origin + '/assets/') !== 0) return
+        try {
+          var tries = Number(sessionStorage.getItem('script-retry') || 0)
+          if (tries >= 2) return
+          sessionStorage.setItem('script-retry', tries + 1)
+        } catch (e) { return }
+        setTimeout(function () {
+          fetch(el.src, { cache: 'reload' }).finally(function () { location.reload() })
+        }, 1500)
+      }, true)
+      addEventListener('load', function () {
+        setTimeout(function () {
+          if (document.getElementById('root').children.length) try { sessionStorage.removeItem('script-retry') } catch (e) {}
+        }, 1000)
+      })
+    </script>
     <meta name="description" content="Diplomacy in Dynamics, Dialogue for Development. A platform for young people in Azerbaijan working in diplomacy and international relations, established in 2020 at ADA University." />
     <meta name="theme-color" content="#0a0f2d" />
     <link rel="icon" type="image/png" href="/ColorfulLogo.png" />
