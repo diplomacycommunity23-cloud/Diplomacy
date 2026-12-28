@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import emblem from '../media/emblem-white.webp'
+import { Link, NavLink } from 'react-router-dom'
 import emblemNavy from '../media/emblem-navy.webp'
-import { join, nav } from '../content'
+import { EMAIL, PHONE, join, nav, social } from '../content'
 
 const Item = ({ item }) =>
   item.href
@@ -10,23 +9,16 @@ const Item = ({ item }) =>
     : <NavLink to={item.to}>{item.label}</NavLink>
 
 export default function Header() {
-  const { pathname } = useLocation()
   const [open, setOpen] = useState(null) // label of the open dropdown
   const [drawer, setDrawer] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const root = useRef(null)
-  const overlay = pathname === '/' && !scrolled && !drawer
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
     const onKey = (e) => { if (e.key === 'Escape') { setOpen(null); setDrawer(false) } }
     const onDown = (e) => { if (!root.current?.contains(e.target)) setOpen(null) }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('keydown', onKey)
     window.addEventListener('pointerdown', onDown)
     return () => {
-      window.removeEventListener('scroll', onScroll)
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('pointerdown', onDown)
     }
@@ -38,10 +30,21 @@ export default function Header() {
   }, [drawer])
 
   return (
-    <header ref={root} className={`header${overlay ? ' is-overlay' : ''}`}>
+    <>
+    <div className="topbar">
+      <div>
+        <p>Diplomacy in Dynamics, Dialogue for Development</p>
+        <ul>
+          <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+          <li><a href={PHONE.href}>{PHONE.label}</a></li>
+          {social.slice(0, 3).map((s) => <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <header ref={root} className="header">
       <div className="header-row">
         <Link to="/" className="brand" aria-label="Diplomacy Community, home">
-          <img src={overlay ? emblem : emblemNavy} alt="" width="46" height="46" />
+          <img src={emblemNavy} alt="" width="56" height="56" />
           <span>Diplomacy<br />Community</span>
         </Link>
         <nav className="nav" aria-label="Main">
@@ -83,5 +86,6 @@ export default function Header() {
         </nav>
       )}
     </header>
+    </>
   )
 }

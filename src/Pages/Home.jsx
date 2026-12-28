@@ -4,7 +4,7 @@ import useTitle from '../Components/useTitle'
 import Handshakes from '../Components/Handshakes'
 import StakeholderGlobe from '../Components/StakeholderGlobe'
 import ContactForm from '../Components/ContactForm'
-import { about, activities, awards, interests } from '../content'
+import { about, activities, awards, interests, join } from '../content'
 import { photo } from '../media'
 import video from '../media/baku-night.mp4'
 import poster from '../media/baku-night.jpg'
@@ -45,10 +45,19 @@ export default function Home() {
         </div>
       </section>
 
+      <nav className="actions" aria-label="Join the community">
+        {join.map((j) => (
+          <a key={j.label} href={j.href} target="_blank" rel="noopener noreferrer"><strong>{j.label}</strong><span>{j.text}</span></a>
+        ))}
+      </nav>
+
       <section className="statement">
         <div className="wrap">
-          <p>{about.story[0]}</p>
-          <Link className="textlink" to="/ourstory">Our story</Link>
+          <h2>A platform for the next generation of diplomats</h2>
+          <div>
+            <p>{about.story[0]}</p>
+            <Link className="button" to="/ourstory">Our story</Link>
+          </div>
         </div>
         <img src={photo('oath-45')} alt="Members of the Diplomacy Community in the atrium of ADA University" loading="lazy" />
       </section>
@@ -61,9 +70,11 @@ export default function Home() {
           {[visits, oath, stand].map((a) => (
             <Link key={a.to} to={a.to} className="story">
               <span className="story-photo"><img src={photo(a.cover)} alt="" loading="lazy" /></span>
-              <h3>{a.title}</h3>
-              <p>{a.short}</p>
-              <time>{a.date}</time>
+              <span className="story-text">
+                <time>{a.date}</time>
+                <h3>{a.title}</h3>
+                <p>{a.short}</p>
+              </span>
             </Link>
           ))}
         </div>
@@ -75,21 +86,21 @@ export default function Home() {
         ))}
       </section>
 
-      <section className="deep section" aria-labelledby="stake-title">
+      <section className="light section" aria-labelledby="stake-title">
         <div className="wrap">
           <h2 id="stake-title">Who we work with and for</h2>
           <StakeholderGlobe />
         </div>
       </section>
 
-      <section className="wrap section award-teaser" aria-labelledby="award-title">
+      <section className="deep" aria-labelledby="award-title"><div className="wrap section award-teaser">
         <div className="medals"><img src={silver} alt="Silver Award medallion" loading="lazy" /><img src={gold} alt="Gold Award medallion" loading="lazy" /></div>
         <div>
           <h2 id="award-title">Diplomacy Community Awards</h2>
           <p>{awards.intro[0]}</p>
-          <Link className="textlink" to="/dcaward">See the two awards</Link>
+          <Link className="button" to="/dcaward">See the two awards</Link>
         </div>
-      </section>
+      </div></section>
 
       <section className="sg" aria-labelledby="sg-title">
         <img src={portrait} alt="Huseyn Abdullayev" loading="lazy" />

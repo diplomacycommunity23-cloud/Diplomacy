@@ -1,11 +1,13 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import logo from '../media/logo-white.webp'
 import { EMAIL, PHONE, join, nav, social } from '../content'
 
 export default function Footer() {
+  // The home page shows the join links right under the hero instead.
+  const isHome = useLocation().pathname === '/'
   return (
-    <footer className="footer">
-      <section className="wrap join" aria-labelledby="join-title">
+    <footer className={isHome ? 'footer is-home' : 'footer'}>
+      {!isHome && <section className="join-band" aria-labelledby="join-title"><div className="wrap join">
         <h2 id="join-title">Join the community</h2>
         <ul>
           {join.map((item) => (
@@ -17,7 +19,7 @@ export default function Footer() {
             </li>
           ))}
         </ul>
-      </section>
+      </div></section>}
       <div className="wrap footer-main">
         <img src={logo} alt="Diplomacy Community" width="130" height="158" loading="lazy" />
         {nav.slice(0, 3).map((group) => (

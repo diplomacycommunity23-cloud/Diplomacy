@@ -16,8 +16,7 @@
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
-    "@fontsource-variable/baskervville": "^6.0.1",
-    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@fontsource-variable/archivo": "^6.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.0"
