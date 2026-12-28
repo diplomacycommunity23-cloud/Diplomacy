@@ -33,11 +33,13 @@ export default function Home() {
         <Carousel label="Explore the community" items={explore} />
       </section>
 
-      <section className="band" aria-labelledby="team-title">
-        <img src={photo('secretariat-53')} alt="The Secretariat of the Diplomacy Community" loading="lazy" data-parallax="0.12" />
-        <div className="wrap">
+      <section className="wrap team" aria-labelledby="team-title">
+        <div className="team-head">
           <h2 id="team-title" className="display">The Secretariat</h2>
           <Link className="textlink" to="/structure">See our structure</Link>
+        </div>
+        <div className="team-photo">
+          <img src={photo('secretariat-53')} alt="The Secretariat of the Diplomacy Community" loading="lazy" />
         </div>
       </section>
 

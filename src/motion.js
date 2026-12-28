@@ -2,7 +2,7 @@ export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 
 const EASE = 'cubic-bezier(0.2, 0.7, 0.2, 1)'
 const TARGETS = [
-  '.hero .wrap > *', '.split > *', '.carousel li', '.band .wrap > *', '.lead-story > *', '.story',
+  '.hero .wrap > *', '.split > *', '.carousel li', '.team-head > *', '.team-photo', '.lead-story > *', '.story',
   '.section > h2', '.contact > *', '.join > h2', '.join li', '.footer-main > *',
   '.page-head > *', '.prose > p', '.wide-photo', '.gallery li', '.more > h2', '.more li', '.shake',
   '.split-head > *', '.story-block > div', '.timeline li', '.photo-band > *', '.pact article', '.award .wrap > *',
