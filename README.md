@@ -1,8 +1,14 @@
-# React + Vite
+# Diplomacy Community website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The site for [diplomacycommunity.org](https://diplomacycommunity.org), built with React and Vite.
 
-Currently, two official plugins are available:
+```
+npm install
+npm run dev      # local development
+npm run build    # production build in dist/
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Text and links: `src/content.js`
+- Colours, type and layout: `src/index.css`
+- Photos used on the site (web-sized): `src/media`. The full-size originals stay in `src/Assets`.
+- Constitution: replace `public/constitution.pdf`, then check the page numbers in `src/content.js`.
