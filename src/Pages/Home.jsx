@@ -1,17 +1,20 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import useTitle from '../Components/useTitle'
 import Carousel from '../Components/Carousel'
 import ContactForm from '../Components/ContactForm'
 import { about, activities, explore } from '../content'
 import { photo } from '../media'
+import { parallax } from '../motion'
 
 export default function Home() {
   useTitle()
+  useEffect(() => parallax(), [])
   const { visits, oath, stand } = activities
   return (
     <>
       <section className="hero">
-        <img src={photo('oath-07')} alt="" />
+        <img src={photo('oath-07')} alt="" data-parallax="0.28" />
         <div className="wrap">
           <h1>Diplomacy Community</h1>
           <p>Diplomacy in Dynamics, Dialogue for Development</p>
@@ -30,7 +33,7 @@ export default function Home() {
       </section>
 
       <section className="band" aria-labelledby="team-title">
-        <img src={photo('secretariat-53')} alt="The Secretariat of the Diplomacy Community" loading="lazy" />
+        <img src={photo('secretariat-53')} alt="The Secretariat of the Diplomacy Community" loading="lazy" data-parallax="0.12" />
         <div className="wrap">
           <h2 id="team-title" className="display">The Secretariat</h2>
           <Link className="textlink" to="/structure">See our structure</Link>
@@ -40,7 +43,7 @@ export default function Home() {
       <section className="wrap section" aria-labelledby="act-title">
         <h2 id="act-title" className="display">Activities</h2>
         <Link to={visits.to} className="lead-story">
-          <img src={photo('alley-8134')} alt="" loading="lazy" />
+          <span className="zoom"><img src={photo('alley-8134')} alt="" loading="lazy" /></span>
           <div>
             <h3>{visits.title}</h3>
             <p>{visits.body[0]}</p>
@@ -50,7 +53,7 @@ export default function Home() {
         <div className="stories">
           {[oath, stand].map((a) => (
             <Link key={a.to} to={a.to} className="story">
-              <img src={photo(a.cover)} alt="" loading="lazy" />
+              <span className="zoom"><img src={photo(a.cover)} alt="" loading="lazy" /></span>
               <div>
                 <h3>{a.title}</h3>
                 <p>{a.short}</p>

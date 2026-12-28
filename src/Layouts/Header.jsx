@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import emblemNavy from '../media/emblem-navy.webp'
 import { join, nav } from '../content'
 
@@ -8,13 +8,13 @@ const Item = ({ item }) =>
     ? <a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>
     : <NavLink to={item.to}>{item.label}</NavLink>
 
-export default function Header() {
+export default function Header({ pathname }) {
   const [open, setOpen] = useState(null) // label of the open dropdown
   const [drawer, setDrawer] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const root = useRef(null)
   // On the home page the header sits on the photo until the visitor scrolls.
-  const overlay = useLocation().pathname === '/' && !scrolled && !drawer
+  const overlay = pathname === '/' && !scrolled && !drawer
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)

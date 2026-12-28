@@ -16,7 +16,7 @@ export default function Carousel({ label, items }) {
         {items.map((item) => (
           <li key={item.to}>
             <Link to={item.to}>
-              <img src={photo(item.photo)} alt="" loading="lazy" />
+              <span className="zoom"><img src={photo(item.photo)} alt="" loading="lazy" /></span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </Link>

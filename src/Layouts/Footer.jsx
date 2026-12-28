@@ -1,9 +1,9 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import logo from '../media/logo-white.webp'
 import { EMAIL, PHONE, join, nav, social } from '../content'
 
-export default function Footer() {
-  const isHome = useLocation().pathname === '/'
+export default function Footer({ pathname }) {
+  const isHome = pathname === '/'
   return (
     <footer>
       {isHome && <section className="join-band" aria-labelledby="join-title"><div className="wrap join">
