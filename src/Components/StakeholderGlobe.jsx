@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { stakeholders } from '../content'
 
 // The community emblem as a diagram: the globe holds the people we serve,
@@ -16,32 +16,11 @@ const parallels = [-0.62, -0.22, 0.22, 0.62]
 const MERIDIANS = 5
 
 export default function StakeholderGlobe() {
-  const svg = useRef(null)
   const [active, setActive] = useState(null)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const lines = [...svg.current.querySelectorAll('.meridian')]
-    let raf = 0
-    const draw = (t) => {
-      lines.forEach((line, i) => {
-        // One half of each meridian: signed rx turns it from the left limb to the right limb.
-        const phase = ((t / 26000 + i / MERIDIANS) % 1) * Math.PI
-        line.setAttribute('d', meridian(-Math.cos(phase) * R))
-      })
-      raf = requestAnimationFrame(draw)
-    }
-    const io = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(raf)
-      if (entry.isIntersecting) raf = requestAnimationFrame(draw)
-    })
-    io.observe(svg.current)
-    return () => { io.disconnect(); cancelAnimationFrame(raf) }
-  }, [])
 
   return (
     <div className="stake">
-      <svg ref={svg} viewBox="0 0 1200 580" aria-hidden="true">
+      <svg viewBox="0 0 1200 580" aria-hidden="true">
         <circle className="ring" cx={CX} cy={CY} r={RING} />
         {smallDots.map((d) => { const [x, y] = at(d, RING); return <circle key={d} className="dot" cx={x} cy={y} r={d % 20 ? 3 : 5} /> })}
         <circle className="globe" cx={CX} cy={CY} r={R} />
@@ -50,7 +29,7 @@ export default function StakeholderGlobe() {
           return <path key={p} className="line" d={`M${CX - half} ${CY + p * R}H${CX + half}`} />
         })}
         {Array.from({ length: MERIDIANS }, (_, i) => (
-          <path key={i} className="line meridian" d={meridian(-Math.cos((i / MERIDIANS) * Math.PI + 0.3) * R)} />
+          <path key={i} className="line" d={meridian(-Math.cos((i / MERIDIANS) * Math.PI + 0.3) * R)} />
         ))}
         {nodes.map((n) => {
           const [x, y] = at(n.deg, RING)

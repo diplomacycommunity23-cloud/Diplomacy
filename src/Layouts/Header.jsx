@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import emblemNavy from '../media/emblem-navy.webp'
-import { EMAIL, PHONE, join, nav, social } from '../content'
+import { join, nav } from '../content'
 
 const Item = ({ item }) =>
   item.href
@@ -30,22 +30,11 @@ export default function Header() {
   }, [drawer])
 
   return (
-    <>
-    <div className="topbar">
-      <div>
-        <p>Diplomacy in Dynamics, Dialogue for Development</p>
-        <ul>
-          <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-          <li><a href={PHONE.href}>{PHONE.label}</a></li>
-          {social.slice(0, 3).map((s) => <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
-        </ul>
-      </div>
-    </div>
     <header ref={root} className="header">
       <div className="header-row">
         <Link to="/" className="brand" aria-label="Diplomacy Community, home">
-          <img src={emblemNavy} alt="" width="56" height="56" />
-          <span>Diplomacy<br />Community</span>
+          <img src={emblemNavy} alt="" width="44" height="44" />
+          <span>Diplomacy Community</span>
         </Link>
         <nav className="nav" aria-label="Main">
           {nav.map((group) => (
@@ -86,6 +75,5 @@ export default function Header() {
         </nav>
       )}
     </header>
-    </>
   )
 }

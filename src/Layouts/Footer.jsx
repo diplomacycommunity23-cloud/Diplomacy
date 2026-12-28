@@ -3,11 +3,10 @@ import logo from '../media/logo-white.webp'
 import { EMAIL, PHONE, join, nav, social } from '../content'
 
 export default function Footer() {
-  // The home page shows the join links right under the hero instead.
   const isHome = useLocation().pathname === '/'
   return (
-    <footer className={isHome ? 'footer is-home' : 'footer'}>
-      {!isHome && <section className="join-band" aria-labelledby="join-title"><div className="wrap join">
+    <footer>
+      {isHome && <section className="join-band" aria-labelledby="join-title"><div className="wrap join">
         <h2 id="join-title">Join the community</h2>
         <ul>
           {join.map((item) => (
@@ -20,7 +19,7 @@ export default function Footer() {
           ))}
         </ul>
       </div></section>}
-      <div className="wrap footer-main">
+      <div className="footer"><div className="wrap footer-main">
         <img src={logo} alt="Diplomacy Community" width="130" height="158" loading="lazy" />
         {nav.slice(0, 3).map((group) => (
           <nav key={group.label} aria-label={group.label}>
@@ -40,7 +39,7 @@ export default function Footer() {
           <ul>{social.map((s) => <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}</ul>
         </div>
       </div>
-      <p className="wrap legal">© {new Date().getFullYear()} Diplomacy Community. All rights reserved.</p>
+      <p className="wrap legal">© {new Date().getFullYear()} Diplomacy Community. All rights reserved.</p></div>
     </footer>
   )
 }

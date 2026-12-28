@@ -18,7 +18,7 @@ export default function Activity({ id }) {
         <img className="wide-photo" src={photo(a.hero)} alt={a.alt} />
         <div className="wrap section prose">{a.body.map((t) => <p key={t}>{t}</p>)}</div>
       </article>
-      {id === 'oath' && <Handshakes link={false} />}
+      {id === 'oath' && <Handshakes />}
       <section className="wrap section" aria-label="Photos"><Gallery names={a.gallery} alt={a.galleryAlt} /></section>
       {id === 'oath' && (
         <section className="wrap section is-tight">
