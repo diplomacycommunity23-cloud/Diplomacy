@@ -2,7 +2,7 @@ export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 
 const EASE = 'cubic-bezier(0.2, 0.7, 0.2, 1)'
 const TARGETS = [
-  '.hero .wrap > *', '.split > *', '.carousel li', '.carousel-buttons', '.band .wrap > *', '.lead-story > *', '.story',
+  '.hero .wrap > *', '.split > *', '.carousel li', '.band .wrap > *', '.lead-story > *', '.story',
   '.section > h2', '.contact > *', '.join > h2', '.join li', '.footer-main > *',
   '.page-head > *', '.prose > p', '.wide-photo', '.gallery li', '.more > h2', '.more li', '.shake',
   '.split-head > *', '.story-block > div', '.timeline li', '.photo-band > *', '.pact article', '.award .wrap > *',
@@ -26,7 +26,7 @@ export function revealOnScroll(main) {
         { duration: 850, delay: Math.min(order, 6) * 90, easing: EASE, fill: 'backwards' },
       )
     })
-  }, { rootMargin: '0px 0px -8% 0px' })
+  })
   blocks.forEach((el) => observer.observe(el))
 
   // Keyboard users can reach a block before it is scrolled in.

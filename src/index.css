@@ -52,7 +52,7 @@ main:focus { outline: none; }
 .page.is-leaving { opacity: 0; }
 @keyframes page-in { from { opacity: 0; } }
 @keyframes settle { from { scale: 1.14; } }
-.button, .dropdown a, .carousel-buttons button, .org button, .form input, .form textarea { transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+.button, .dropdown a, .org button, .form input, .form textarea { transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
 .zoom { display: block; overflow: hidden; border-radius: 8px; }
 .zoom img { transition: scale 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
 a:hover .zoom img, .gallery button:hover img { scale: 1.05; }
@@ -92,28 +92,29 @@ a:hover .zoom img, .gallery button:hover img { scale: 1.05; }
 .is-overlay .header-cta:hover { background: var(--white); color: var(--navy); }
 
 /* Home */
-.hero { position: relative; display: flex; align-items: flex-end; margin-top: calc(-1 * var(--header)); height: clamp(480px, 78svh, 820px); background: var(--navy); color: var(--white); overflow: hidden; }
+.hero { position: relative; display: flex; align-items: flex-end; margin-top: calc(-1 * var(--header)); height: max(560px, 100svh); background: var(--navy); color: var(--white); overflow: hidden; }
 .hero > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; animation: settle 2.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
 /* The night sky in the video is black; "lighten" turns it into the brand navy, so the video melts into the page. */
 .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--navy); mix-blend-mode: lighten; pointer-events: none; }
-.hero::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgb(10 15 45 / 0.35), transparent 25%, transparent 45%, rgb(10 15 45 / 0.72) 80%, rgb(10 15 45)); pointer-events: none; }
-.hero .wrap { position: relative; z-index: 2; padding-bottom: clamp(40px, 5vw, 72px); }
-.hero h1 { color: inherit; font-size: clamp(44px, 7vw, 100px); line-height: 1.02; letter-spacing: -0.045em; }
-.hero p { margin-top: 10px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; }
+/* The right tower shows the community's name and logo at about two thirds of the height, so the shade and the title stay below it. */
+.hero::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgb(10 15 45 / 0.3), transparent 18%, transparent 70%, rgb(10 15 45 / 0.75) 84%, rgb(10 15 45)); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 2; padding-bottom: clamp(24px, 4.5svh, 52px); }
+.hero h1 { color: inherit; font-size: clamp(42px, min(6.2vw, 10svh), 96px); line-height: 1.02; letter-spacing: -0.045em; }
+.slogan { margin-top: 8px; font-style: italic; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.5; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 6vw, 88px); align-items: start; }
 
 /* Cards run off the right edge of the page and scroll sideways. */
 .carousel { margin-top: clamp(40px, 5vw, 64px); }
 .carousel ul { --edge: max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter))); display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); padding-inline: var(--edge); scrollbar-width: none; }
+.carousel ul { cursor: grab; }
+.carousel ul.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.carousel ul.is-dragging a { pointer-events: none; }
 .carousel ul::-webkit-scrollbar { display: none; }
 .carousel li { flex: 0 0 clamp(260px, 29vw, 400px); scroll-snap-align: start; }
 .carousel a { display: block; text-decoration: none; color: var(--text); }
 .carousel img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
 .carousel h3 { margin-top: 16px; }
 .carousel a:hover h3, .story:hover h3, .lead-story:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; }
-.carousel-buttons { display: flex; gap: 12px; max-width: 1240px; margin: 28px auto 0; padding-inline: var(--gutter); }
-.carousel-buttons button { min-height: 44px; padding-inline: 20px; border: 1px solid var(--line); border-radius: 6px; color: var(--white); font-size: 16px; }
-.carousel-buttons button:hover { background: var(--panel); }
 
 .band { position: relative; display: flex; align-items: center; min-height: clamp(360px, 40vw, 560px); background: var(--navy); overflow: hidden; }
 .band img { position: absolute; inset: -20% 0; width: 100%; height: 140%; max-width: none; object-fit: cover; object-position: 50% 62%; }
@@ -273,8 +274,9 @@ h2 + .gallery { margin-top: 28px; }
   :root { --header: 68px; }
   .split, .lead-story, .stories, .contact, .split-head, .photo-band, .story-block, .pact, .constitution, .lists, .role, .join, .award .wrap { grid-template-columns: 1fr; }
   .brand { font-size: 16px; gap: 10px; white-space: nowrap; }
-  .hero { height: 76svh; }
-  .hero > video { object-position: 34% 30%; }
+  /* Both towers fit side by side above the title. */
+  .hero { height: max(calc(146vw + 90px), 92svh); }
+  .hero > video { height: 146vw; object-position: 45% 0; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
   .story { grid-template-columns: 116px 1fr; gap: 16px; }
   .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
   .timeline li, .join a { grid-template-columns: 1fr; }

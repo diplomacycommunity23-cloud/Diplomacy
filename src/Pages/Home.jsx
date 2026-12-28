@@ -18,7 +18,7 @@ export default function Home() {
         <HeroVideo />
         <div className="wrap">
           <h1>Diplomacy Community</h1>
-          <p>Diplomacy in Dynamics, Dialogue for Development</p>
+          <p className="slogan">Diplomacy in Dynamics, Dialogue for Development</p>
         </div>
       </section>
 
