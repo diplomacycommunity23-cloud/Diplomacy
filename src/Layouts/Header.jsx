@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import emblemNavy from '../media/emblem-navy.webp'
 import { join, nav } from '../content'
 
@@ -11,14 +11,21 @@ const Item = ({ item }) =>
 export default function Header() {
   const [open, setOpen] = useState(null) // label of the open dropdown
   const [drawer, setDrawer] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const root = useRef(null)
+  // On the home page the header sits on the photo until the visitor scrolls.
+  const overlay = useLocation().pathname === '/' && !scrolled && !drawer
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
     const onKey = (e) => { if (e.key === 'Escape') { setOpen(null); setDrawer(false) } }
     const onDown = (e) => { if (!root.current?.contains(e.target)) setOpen(null) }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('keydown', onKey)
     window.addEventListener('pointerdown', onDown)
     return () => {
+      window.removeEventListener('scroll', onScroll)
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('pointerdown', onDown)
     }
@@ -30,7 +37,7 @@ export default function Header() {
   }, [drawer])
 
   return (
-    <header ref={root} className="header">
+    <header ref={root} className={`header${overlay ? ' is-overlay' : ''}`}>
       <div className="header-row">
         <Link to="/" className="brand" aria-label="Diplomacy Community, home">
           <img src={emblemNavy} alt="" width="44" height="44" />

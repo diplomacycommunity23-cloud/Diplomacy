@@ -95,7 +95,7 @@ export const activities = {
     to: '/secretariatmeetings', kind: 'Secretariat meetings', date: '23 November 2024',
     title: 'Oath to Confidentiality Ceremony',
     short: 'Newly appointed diplomats pledged their commitment to discretion and professionalism.',
-    cover: 'oath-08', hero: 'oath-07', alt: 'The ceremony seen from the audience',
+    cover: 'oath-45', hero: 'oath-07', alt: 'The ceremony seen from the audience',
     galleryAlt: 'Oath to Confidentiality Ceremony at ADA University',
     body: [
       'The Diplomacy Community marked a significant milestone with the Oath to Confidentiality Ceremony, a solemn event where newly appointed diplomats officially pledged their commitment to the principles of diplomacy, discretion, and professionalism.',
@@ -216,3 +216,12 @@ export const unpublished = {
   becomeauthor: 'Become an author',
   shareresearch: 'Share your research',
 }
+
+export const explore = [
+  { title: 'Young Leaders Platform', text: 'For the next generation of diplomats', to: '/youngleaders', photo: 'oath-08' },
+  { title: 'Our mission', text: 'What we work for', to: '/ourmission', photo: 'secretariat-52' },
+  { title: 'DC Awards', text: 'Gold and Silver recognition', to: '/dcaward', photo: 'oath-27' },
+  { title: 'Our interests', text: 'Internal and international', to: '/internalinterests', photo: 'stand-0819' },
+  { title: 'Constitution', text: 'Roles, policies and the oath', to: '/constitution', photo: 'secretariat-50' },
+  { title: 'Stakeholders', text: 'Who we work with and for', to: '/stakeholders', photo: 'stand-0793' },
+]
